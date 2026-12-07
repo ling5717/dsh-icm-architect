@@ -2,6 +2,6 @@ url: https://github.com/ling5717/dsh-icm-architect
 name: ling5717/dsh-icm-architect
 category: skill
 description:
-  en: 'Adds the ICM Architect skill to DeepSeek Harness for designing file-based workspaces and auditing existing folders before restructuring.'
-  zh: '为 DeepSeek Harness 注册 ICM Architect 技能，用于设计基于文件的工作区，并在重整前审计现有目录。'
+  en: 'Adds the ICM Architect skill and an optional project preset to DeepSeek Harness for organizing workspaces and advancing tasks using documented handoffs and checks.'
+  zh: '为 DeepSeek Harness 提供 ICM Architect 技能和可选的项目预设，用于组织工作区，并按阶段产物和验收结果推进任务。'
 icon: https://raw.githubusercontent.com/ling5717/dsh-icm-architect/main/assets/icon-180.png

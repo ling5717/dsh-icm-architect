@@ -1,6 +1,6 @@
 # ICM Architect for DeepSeek Harness
 
-这是 [RinDig/icm-architect](https://github.com/RinDig/icm-architect) 的非官方 DSH 插件。它把原版 Skill 注册到 DSH，保留原版的两种模式、五种工作区形式、Walk Test、模板和 Python 辅助工具。它不添加工作流引擎、多 Agent 调度或后台服务。
+这是 [RinDig/icm-architect](https://github.com/RinDig/icm-architect) 的非官方 DSH 插件。原版 Skill 可按需调用，也可以在新会话选择 **ICM 项目**预设，把 ICM 作为项目任务的默认做法。保留原版两种模式、五种工作区形式、Walk Test、模板和 Python 辅助工具；不添加工作流引擎、多 Agent 调度或后台服务。
 
 ## 安装和使用
 
@@ -20,7 +20,21 @@ dsh plugin --profile web add github:ling5717/dsh-icm-architect
 
 如果斜杠命令没带起 Skill，可以直接让 Agent 加载 `icm-architect`。同名项目 Skill 可能优先于此插件；可通过加载结果里的资源目录确认当前用的是哪一份。插件不提供额外文件权限；建工作区或执行迁移仍受当前会话的权限与用户授权约束。停用插件不会删除项目文件。
 
-**English quick start.** Paste the absolute checkout path into **Plugins → Add plugin**, then enable the bundle and enter `/icm-architect <task>` in a Skill-enabled chat. You can also ask the agent to load `icm-architect`. For an existing folder, start with a read-only audit. Before migrating, confirm a recoverable backup and explicitly approve the proposed plan. The original Skill and utilities are bundled unchanged; no background service or extra permissions are added.
+**English quick start.** Install the bundle in **Plugins → Add plugin**. In a new conversation, choose **ICM 项目 (ICM Project)** to use the method by default for project tasks. Alternatively, use `/icm-architect <task>` in any Skill-enabled conversation. The preset changes neither the default mode nor permissions. A migration requires a recoverable backup and explicit approval of the proposed changes.
+
+## ICM 项目预设
+
+在目标工作区新开一个会话，发送第一条消息前，在输入框上方、工作区选择器旁的**当前模式**里选 **ICM 项目**（`icm-project`）。这个选择只影响本会话；不要为了试用去设置页更改默认预设。已开始的会话不能切换预设。要用新会话接手项目，就选同一工作区并重新选择 **ICM 项目**。就绪后直接描述任务，不用加 `/icm-architect`。
+
+- **新建项目**：在明确授权创建的范围内搭最小的 ICM 工作区，写明每步读什么、产出什么、如何校验。小修和问答不额外搭目录。
+- **接着推进**：先读项目入口、阶段说明和本轮产物；只有验收对应本轮输入和输出，才继续后续步骤。失败就修复并重检，或记录阻塞。新会话也能根据文件和验收结果接手。
+- **现有项目**：先沿用原结构；明确要求建立组织层时，可以补最小的独立说明（例如 `.icm/`）。只读审计不写文件。移动、替换或移除原文件以重整目录，要另审方案和备份。
+
+首次可试：「把这个新工作区做成每周报告流程，先完成一条合成示例。」接续可说：「继续做当前项目下一步；验收后推进，缺输入就停在哪里告诉我。」
+
+切换预设本身不执行任务；它按你发送的任务范围在会话内推进。验收和写入边界属于 [Agent 预设规则](preset/ICM_PROJECT.md)，不是额外的程序门禁。宿主原有的权限审批仍然有效。
+
+更新后如果新会话中没出现 **ICM 项目**，先按插件管理器提示重启；若仍不可选，在 **设置 → Agent 预设**看加载诊断，或暂时在 **标准** 会话用 `/icm-architect`。停用插件不会影响已写入的项目文件；原 ICM 会话恢复时依赖该预设，须重新启用，或在标准模式新开会话接手文件。
 
 ## 上游功能
 

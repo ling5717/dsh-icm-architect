@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ICM Architect",
-    "description": "In a chat, enter /icm-architect followed by your task, or ask the agent to load icm-architect. Design a new workspace or audit an existing folder. Includes all five original forms and optional Python utilities. A read-only audit does not write files. Before migrating, confirm a recoverable backup and explicitly approve the migration plan. Disabling the plugin leaves your workspaces intact. No background service or new permissions."
+    "description": "Run /icm-architect on demand, or choose the ICM Project preset (ICM 项目) in a new chat to work through project stages by default. The preset follows the evidence and named checks without starting work on selection. All five original forms and optional Python utilities are included. Review and explicitly approve migrations with a recoverable backup. No background service or extra permissions."
   }
 }
