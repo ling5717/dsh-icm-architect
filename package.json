@@ -1,0 +1,26 @@
+{
+  "name": "dsh-icm-architect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The original ICM Architect Agent Skill and utilities, packaged for DeepSeek Harness.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ling5717/dsh-icm-architect.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "cordis.patch.yml", "locale", "icon.svg", "skills"],
+  "engines": { "node": ">=22" },
+  "dsh": {
+    "manifestVersion": 1,
+    "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0-0" },
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "scripts": { "test": "node --test" }
+}
